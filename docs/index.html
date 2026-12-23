@@ -3,25 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тренажёр ударений</title>
+<title>Новогодний тренажёр ударений</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px; text-align: center; }
-  #word { font-size: 2rem; margin: 32px 0 8px; }
-  #word button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
-  #word button.vowel { text-decoration: underline dotted; padding: 0 3px; }
-  #word .right { background: #b7ebc0; color: #000; }
-  #word .wrong { background: #ffc2c2; color: #000; }
-  #hint { color: #777; min-height: 3em; }
-  #next { font-size: 1rem; padding: 8px 24px; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  /* Фон: зимняя ночь */
+  body {
+    margin: 0; min-height: 100vh; padding: 56px 16px 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, sans-serif; text-align: center; color: #fdf6e3;
+    background: linear-gradient(#08142e, #16386b) fixed;
+  }
+
+  /* Снег: два слоя точек, которые плавно едут вниз */
+  body::before, body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background-image:
+      radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 52%),
+      radial-gradient(2px 2px at 110px 140px, #fff 50%, transparent 52%),
+      radial-gradient(2px 2px at 170px 70px, #fff 50%, transparent 52%);
+    background-size: 200px 200px;
+    animation: snow 9s linear infinite;
+  }
+  body::after { background-size: 300px 300px; animation-duration: 17s; opacity: .6; }
+  @keyframes snow { to { background-position: 0 600px, 0 600px, 0 600px; } }
+
+  /* Гирлянда */
+  .garland {
+    position: fixed; top: 0; left: 0; right: 0; display: flex;
+    justify-content: space-around; border-top: 2px solid #2f6b45;
+  }
+  .garland i {
+    width: 12px; height: 18px; margin-top: 4px; border-radius: 50%;
+    background: currentColor; box-shadow: 0 0 14px 3px currentColor;
+    color: #ff5a5f; animation: blink 1.6s ease-in-out infinite alternate;
+  }
+  .garland i:nth-child(3n+2) { color: #ffd166; animation-delay: .5s; }
+  .garland i:nth-child(3n) { color: #5ee6a8; animation-delay: 1s; }
+  @keyframes blink { to { opacity: .35; } }
+
+  /* Карточка */
+  main {
+    width: 100%; max-width: 620px; padding: 28px 16px;
+    background: rgba(255, 255, 255, .09); border: 2px solid #ffd166;
+    border-radius: 24px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+  }
+  h1 { margin: 0; font-family: Georgia, serif; font-size: 1.8rem; color: #ffd166; }
+
+  /* Слово: каждая буква похожа на кубик */
+  #word {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 3px;
+    margin: 32px 0 8px; font-size: clamp(1.3rem, 5vw, 2.1rem);
+  }
+  #word button {
+    font: inherit; color: inherit; background: none;
+    border: 2px solid transparent; border-radius: 10px; padding: 4px 3px;
+  }
+  #word button.vowel {
+    min-width: 1.5em; cursor: pointer; background: #fdf6e3;
+    color: #14315c; font-weight: 700;
+  }
+  #word button.vowel:enabled:hover { border-color: #ff5a5f; transform: translateY(-3px); }
+  #word button.right { background: #2fbf71; color: #fff; }
+  #word button.wrong { background: #e63946; color: #fff; }
+
+  #hint { min-height: 3em; color: #b9cdf0; }
+  #result { min-height: 1.5em; font-size: 1.3rem; font-weight: 700; }
+  #next {
+    font: inherit; font-weight: 700; padding: 12px 36px; cursor: pointer;
+    color: #fff; background: #d62839; border: 2px solid #ffd166; border-radius: 999px;
+  }
+  #next:hover { background: #ef3b4d; }
+  #score { margin-bottom: 0; color: #ffd166; }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before, body::after, .garland i { animation: none; }
+  }
 </style>
 </head>
 <body>
-<h1>Где ударение?</h1>
-<div id="word">Загрузка…</div>
-<p id="hint"></p>
-<p id="result"></p>
-<button id="next" hidden>Дальше</button>
-<p id="score"></p>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+  <h1>🎄 Где ударение? ❄️</h1>
+  <div id="word">Загрузка…</div>
+  <p id="hint"></p>
+  <p id="result"></p>
+  <button id="next" hidden>Дальше 🎁</button>
+  <p id="score"></p>
+</main>
 <script src="app.js"></script>
 </body>
 </html>
