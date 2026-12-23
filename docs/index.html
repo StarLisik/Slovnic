@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр ударений</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+  #word { font-size: 2rem; margin: 32px 0 8px; }
+  #word button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
+  #word button.vowel { text-decoration: underline dotted; padding: 0 3px; }
+  #word .right { background: #b7ebc0; color: #000; }
+  #word .wrong { background: #ffc2c2; color: #000; }
+  #hint { color: #777; min-height: 3em; }
+  #next { font-size: 1rem; padding: 8px 24px; }
+</style>
+</head>
+<body>
+<h1>Где ударение?</h1>
+<div id="word">Загрузка…</div>
+<p id="hint"></p>
+<p id="result"></p>
+<button id="next" hidden>Дальше</button>
+<p id="score"></p>
+<script src="app.js"></script>
+</body>
+</html>
