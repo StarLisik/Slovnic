@@ -11,6 +11,7 @@ public static class PdfLoader
 
         using var client = new HttpClient();
         client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0");
+
         return await client.GetByteArrayAsync(source);
     }
 }

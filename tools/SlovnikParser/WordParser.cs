@@ -6,6 +6,7 @@ public static class WordParser
 {
     private const string Vowels = "аеёиоуыэюя";
     private const string StartLine = "Имена существительные";
+    private const string GroupWord = "word";
 
     private static readonly Regex EntryRegex = new(
         @"^(?<word>[А-Яа-яЁё]*)(?<hint>$|[\d*\s*,;(«\n].*)");
@@ -40,7 +41,7 @@ public static class WordParser
             return null;
         }
 
-        string word = match.Groups["word"].Value;
+        string word = match.Groups[GroupWord].Value;
         int stress = FindStress(word);
 
         if (stress < 0 || word.Count(c => Vowels.Contains(char.ToLower(c))) < 2)
@@ -48,7 +49,7 @@ public static class WordParser
             return null;
         }
 
-        return new WordEntry(word.ToLower(), stress);
+        return new WordEntry(word.ToLower().Replace("ё", "е"), stress);
     }
 
     private static int FindStress(string word)

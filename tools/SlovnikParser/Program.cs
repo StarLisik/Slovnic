@@ -6,6 +6,12 @@ namespace SlovnikParser;
 public static class Program
 {
     private const string DefaultUrl = "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/ru-1-fonetika.pdf";
+    private readonly static JsonSerializerOptions options = new()
+    {
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
 
     private static string FindDefaultOutput()
     {
@@ -34,20 +40,6 @@ public static class Program
         byte[] pdf = await PdfLoader.LoadAsync(source);
         List<string> lines = PdfTextExtractor.ExtractLines(pdf);
         List<WordEntry> words = WordParser.Parse(lines);
-
-        //if (words.Count < 100)
-        //{
-        //    Console.Error.WriteLine($"Найдено всего {words.Count} слов, файл {output} не изменён.");
-
-        //    return 1;
-        //}
-
-        var options = new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-        };
 
         await File.WriteAllTextAsync(output, JsonSerializer.Serialize(words, options));
 
